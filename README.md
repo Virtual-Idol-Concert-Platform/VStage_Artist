@@ -1,525 +1,453 @@
-# VStage Win Public - 고급 Unity VR 퍼포먼스 플랫폼
-
 <div align="center">
 
-![Unity](https://img.shields.io/badge/Unity-6000.1.2f1-000000?style=for-the-badge&logo=unity)
-![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=c-sharp)
-![VR](https://img.shields.io/badge/VR-Ready-blue?style=for-the-badge)
-![Photon](https://img.shields.io/badge/Photon-Fusion-ff6600?style=for-the-badge)
-![Platform](https://img.shields.io/badge/Platform-Windows-blue?style=for-the-badge)
+<!-- 대표 이미지 자리: 공연자(호스트) 아바타가 무대 위에서 VR 트래커로 움직이는 장면 -->
 
-*실시간 네트워킹, 고급 캐릭터 컨트롤, AI 기반 관객 상호작용을 특징으로 하는 전문급 Unity VR 가상 무대 공연 애플리케이션*
+# VStage Artist
+
+### VR 트래커로 아바타를 조종하고 관객과 실시간으로 공연을 나누는 Host Client
+
+**Unity · Photon Fusion 기반 Artist / Host Performance Client**
+
+🏆 **2025 K-디지털 챌린지 가상융합서비스 개발자 경진대회 우수상** · 오프라인 전시 시연 <sub>(자세한 내용은 [Award · Exhibition](#award--exhibition))</sub>
+
+<br>
+
+<!-- 데모 썸네일 자리: 공연 실행 화면 GIF 또는 캡처 -->
+
+<sub>실제 공연 장면 · <a href="https://youtu.be/li5ZXuARi1g">전체 데모 영상 보기 ▶</a></sub>
+
+<br><br>
+
+![Unity](https://img.shields.io/badge/Unity-6000.1.2f1-000000?style=flat-square&logo=unity&logoColor=white)
+![CSharp](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=csharp&logoColor=white)
+![VIVE](https://img.shields.io/badge/HTC_VIVE-OpenXR-00B2FF?style=flat-square)
+![OpenXR](https://img.shields.io/badge/OpenXR-XR-5C2D91?style=flat-square)
+![Photon Fusion](https://img.shields.io/badge/Photon-Fusion-004480?style=flat-square)
+![URP](https://img.shields.io/badge/Unity-URP-222222?style=flat-square)
 
 </div>
 
 ---
 
-## 🚀 개요
+# Contents
 
-VStage Win Public은 몰입형 무대 경험을 제공하는 고급 네트워킹 기능을 갖춘 정교한 Unity 기반 가상현실 공연 플랫폼입니다. 이 애플리케이션은 VR 추적, 실시간 얼굴 애니메이션, AI 기반 관객 반응, 전문급 네트워킹을 결합하여 포괄적인 가상 무대 환경을 구현합니다.
-
-### 주요 기능
-
-#### 🥽 **고급 VR 통합**
-- **VRIK (Virtual Reality Inverse Kinematics)** - FinalIK를 사용한 전신 VR 추적
-- **멀티플랫폼 VR 지원** - SteamVR, Oculus, HTC Vive 호환
-- **자동 보정** - 지속적인 보정 데이터로 스마트 VR 설정
-- **지면 제약 시스템** - 현실적인 아바타 위치 및 움직임
-
-#### 🌐 **고성능 네트워킹**
-- **Photon Fusion** - 정밀한 동기화를 위한 틱 기반 네트워킹
-- **호스트-클라이언트 아키텍처** - 공연 시나리오에 최적화
-- **본 수준 동기화** - 실시간 아바타 포즈 공유 (100개 본)
-- **공연 타임라인 동기화** - 모든 클라이언트에서 통합된 쇼 타이밍
-
-#### 🎭 **캐릭터 & 애니메이션 시스템**
-- **얼굴 추적** - 6채널 얼굴 표정 캡처 및 동기화
-- **휴머노이드 아바타 지원** - 709개 이상의 스크립트로 고급 리깅
-- **천 시뮬레이션** - 현실적인 천 물리를 위한 MagicaCloth V2 통합
-- **애니메이션 타임라인** - 공연용 전문 타임라인 컨트롤
-
-#### 🤖 **AI 기반 상호작용**
-- **감정 인식** - 관객 반응을 위한 실시간 채팅 분석
-- **동적 이펙트 트리거** - 감정에 기반한 AI 기반 시각 효과
-- **음성 처리** - WebSocket 기반 실시간 음성 스트리밍
-- **마이크 통합** - 고급 오디오 녹음 및 처리
-
-#### 🎨 **시각 & 오디오 시스템**
-- **URP (Universal Render Pipeline)** - VR용 최적화된 렌더링
-- **lilToon 셰이더** - 전문급 아니메 스타일 캐릭터 렌더링
-- **VFX Graph** - 고급 파티클 시스템 및 시각 효과
-- **볼류메트릭 라이팅** - URP 통합 분위기 조명
-- **실시간 오디오** - 마이크 녹음을 포함한 공간 오디오
+1. [Project Overview](#project-overview)
+2. [Key Features](#key-features)
+3. [Team Members & Roles](#team-members--roles)
+4. [Technology Stack](#technology-stack)
+5. [System Architecture](#system-architecture)
+6. [AI Communication Sequence](#ai-communication-sequence)
+7. [Technical Challenges](#technical-challenges)
+8. [Core Code](#core-code)
+9. [Project Structure](#project-structure)
+10. [Development Environment](#development-environment)
+11. [Known Limitations](#known-limitations)
+12. [Award · Exhibition](#award--exhibition)
+13. [Related Repository / Notice](#related-repository--notice)
 
 ---
 
-## 📁 프로젝트 구조
+# Project Overview
 
+## Problem
+
+VR 콘서트에서 공연자(아티스트)가 실제로 몸을 움직이고 표정을 지어도, 그 움직임이 관객 클라이언트에 자연스럽고 지연 없이 전달되지 않으면 "같은 공연을 보고 있다"는 몰입이 깨집니다. VStage Artist는 다음 질문에서 출발했습니다.
+
+> **한 명의 공연자가 VR 트래커로 만든 퍼포먼스를 여러 관객에게 동시에, 같은 타이밍으로 전달할 수 있을까?**
+
+## Solution
+
+VStage Artist는 호스트(공연자) 한 명이 VR 트래커와 얼굴 추적 장비로 아바타를 직접 조작하고, Photon Fusion으로 본 회전값과 표정 데이터를 모든 클라이언트에 실시간 복제합니다. 공연 시작·타임라인 재생·AI 키워드 표시 시점도 네트워크 Tick 기준으로 동기화합니다.
+
+```text
+VR 트래커 (Head / Hand / Waist / Foot)
+      ↓
+FinalIK VRIK Full-Body Solve
+      ↓
+VIVE Facial Tracking (Lip Blendshape)
+      ↓
+Photon Fusion Networked Bone / Facial Data
+      ↓
+Host Space 입력 → 공연 시작 Tick 공유 → Timeline 재생
+      ↓
+AI Trigger → 키워드/감정 RPC → Audience UI
 ```
-VStage_Win_Public/
-├── 📂 Assets/
-│   ├── 📂 01_Scenes/              # Unity 씬 (100개 이상 씬)
-│   │   ├── Artist_app_final.unity    # 메인 애플리케이션 씬
-│   │   ├── Character.unity            # 캐릭터 테스트 씬
-│   │   ├── Network.unity              # 네트워킹 테스트 씬
-│   │   └── ...                        # 데모 및 테스트 씬
-│   │
-│   ├── 📂 02_Prefabs/             # 재사용 가능한 게임 오브젝트 (211개 프리팹)
-│   │   ├── Characters/                # 아바타 프리팹
-│   │   ├── VFX/                      # 시각 효과
-│   │   └── UI/                       # 사용자 인터페이스 요소
-│   │
-│   ├── 📂 03_Scripts/             # C# 스크립트 (709개 스크립트)
-│   │   ├── Api/                      # API 통합 & 음성
-│   │   ├── Calibration/              # VR 보정 시스템
-│   │   ├── Facial/                   # 얼굴 추적
-│   │   ├── Photon/                   # 네트워킹 컴포넌트
-│   │   ├── UI/                       # 인터페이스 컨트롤러
-│   │   └── ...                       # 핵심 시스템
-│   │
-│   ├── 📂 Art/                    # 시각 자산 (667개 미디어 파일)
-│   │   ├── Characters/               # 3D 캐릭터 모델
-│   │   ├── Background/               # 무대 환경
-│   │   ├── VFX/                      # 시각 효과 자산
-│   │   ├── UI asset/                 # 인터페이스 그래픽
-│   │   └── Animations/               # 애니메이션 클립
-│   │
-│   ├── 📂 Audio/                  # 오디오 자산
-│   ├── 📂 Plugins/                # 서드파티 플러그인
-│   │   ├── RootMotion/FinalIK/       # 고급 IK 시스템
-│   │   └── ...                       # 기타 플러그인
-│   │
-│   ├── 📂 MagicaCloth2/           # 천 시뮬레이션 시스템
-│   ├── 📂 Photon/                 # Photon Fusion 네트워킹
-│   ├── 📂 XR/                     # VR/XR 통합
-│   └── 📂 ThirdParty/             # 외부 자산
-│
-├── 📂 ProjectSettings/            # Unity 프로젝트 설정
-├── 📂 Packages/                   # 패키지 관리자 종속성
-└── 📄 README.md                   # 이 파일
-```
+
+| 항목 | 내용 |
+| --- | --- |
+| 프로젝트 | VStage - Virtual Concert Platform |
+| 클라이언트 | Artist / Host Performance Client |
+| 주요 플랫폼 | PC VR (HTC VIVE, OpenXR) |
+| Engine | Unity 6 (6000.1.2f1) |
+| Language | C# |
+| Network | Photon Fusion (Host-Authoritative) |
+| Communication | NativeWebSocket, Newtonsoft.Json, UnityWebRequest |
 
 ---
 
-## 🛠 기술 스택
+# Key Features
 
-### 핵심 기술
-| 기술 | 버전 | 용도 |
-|------|------|------|
-| **Unity Engine** | 6000.1.2f1 | 핵심 게임 엔진 |
-| **C# .NET** | Framework 4.7.1 | 주 스크립팅 언어 |
-| **Universal RP** | 17.1.0 | 렌더링 파이프라인 |
-| **Input System** | 1.14.0 | 현대적 입력 처리 |
+<table>
+<tr>
+<td width="360" valign="middle">
 
-### VR & 추적
-| 플러그인 | 용도 |
-|----------|------|
-| **FinalIK** | 고급 역운동학 |
-| **Unity XR Toolkit** | 크로스플랫폼 VR 지원 |
-| **SteamVR Plugin** | Valve Index/Vive 지원 |
-| **Oculus Integration** | Meta Quest 지원 |
-| **HTC Vive OpenXR** | HTC 하드웨어 지원 |
+<!-- 이미지 자리: VR 트래커 → VRIK 풀바디 아바타 동작 캡처 -->
 
-### 네트워킹 & 통신
-| 시스템 | 용도 |
-|--------|------|
-| **Photon Fusion** | 고성능 네트워킹 |
-| **WebSocket Client** | 실시간 음성 스트리밍 |
-| **Unity Netcode** | 네트워크 오브젝트 관리 |
-| **JSON.NET** | 데이터 직렬화 |
+</td>
+<td valign="top">
 
-### 시각 & 오디오
-| 자산 | 용도 |
-|------|------|
-| **lilToon Shader** | 아니메 스타일 캐릭터 렌더링 |
-| **MagicaCloth V2** | 고급 천 시뮬레이션 |
-| **VFX Graph** | 파티클 시스템 생성 |
-| **Cinemachine** | 동적 카메라 컨트롤 |
-| **Timeline System** | 컷신 및 애니메이션 시퀀싱 |
+### 01. Host Avatar Sync (VRIK Full-Body)
 
----
+호스트 한 명의 전신 움직임을 여러 클라이언트가 동일하게 관전할 수 있어야 했습니다.
 
-## 🎯 핵심 시스템 심층 분석
+* FinalIK VRIK가 VR 트래커(Head/Hand, 옵션 Waist/Foot) 데이터로 전신 IK를 계산
+* 루트 위치·회전과 최대 100개 슬롯 `NetworkArray<Quaternion>`으로 본 회전값을 `FixedUpdateNetwork()`에서 송신
+* Client는 VRIK/Animator를 비활성화하고 수신한 회전값을 `Transform.rotation`에 직접 적용해 연산 충돌 없이 포즈만 재현
+* NaN/Infinity 및 쿼터니언 정규화 여부를 검증해 유효하지 않은 데이터는 적용하지 않음
 
-### 1. VR 추적 시스템
-```csharp
-// VRIKNetworkPlayer.cs - 네트워크 동기화를 포함한 호스트 VR 추적
-[Networked, Capacity(100)] public NetworkArray<Quaternion> BoneRotations
-[Networked] public Vector3 RootPosition { get; set; }
-[Networked] public Quaternion RootRotation { get; set; }
-```
-- 100개 이상의 본 동기화를 통한 **전신 추적**
-- 지속적인 데이터 저장을 통한 **자동 보정**
-- 현실적인 움직임을 위한 **지면 제약** 시스템
-- 호스트-클라이언트 아키텍처를 통한 **멀티유저 지원**
+`Assets/03_Scripts/Photon/VRIKNetworkPlayer.cs`
 
-### 2. AI 반응 시스템
-```csharp
-// Api_Reaction.cs - AI 기반 관객 상호작용
-private string apiUrl = "http://192.168.0.64:8000/process-form";
-public class Result { public bool trigger; public string effect; }
-```
-- 채팅 입력으로부터 **실시간 감정 분석**
-- 감정에 기반한 **동적 효과 트리거링**
-- 실시간 통신을 위한 **WebSocket 통합**
-- 외부 서비스를 위한 **확장 가능한 API 아키텍처**
+</td>
+</tr>
+<tr>
+<td width="360" valign="middle">
 
-### 3. 얼굴 추적
-```csharp
-// SimpleShinanoFacialTracking.cs - 6채널 얼굴 동기화
-[Networked] public float FacialJaw { get; set; }
-[Networked] public float FacialSmile { get; set; }
-// 완전한 표현 캡처를 위한 4개 채널 추가
-```
-- **6채널 표정 추적** (턱, 미소, 넓게, O, 슬픔, 혀)
-- 모든 클라이언트에서 **실시간 네트워크 동기화**
-- 가상 아바타에 최적화된 **아니메 스타일 얼굴 애니메이션**
+<!-- 이미지 자리: 보정(Calibration) UI 화면 -->
 
----
+</td>
+<td valign="top">
 
-## 🚀 빠른 시작 가이드
+### 02. Automated VR Calibration
 
-### 전제 조건
-- **Unity 6000.1.2f1** 이상
-- **Windows 10/11** (64비트)
-- **VR 헤드셋** (SteamVR 호환)
-- **최소 16GB RAM**
-- **GTX 1070** 또는 동급 GPU
+트래커마다 다른 사용자의 신체 비율과 바닥 높이를 매번 수동으로 맞추기 어려웠습니다.
 
-### 설치 단계
+* `FullyAutomatedVRCalibration`이 사용자 신체 치수를 측정해 아바타 비율과 추적 대상을 보정
+* `VRIKGroundConstraint`로 지면 높이를 실시간 조절 (`Q`/`E` 증가·감소, `R` 초기화)
+* `Space` 보정 시작, `Escape` 진행 중 취소, `R` 초기화로 재시도 가능
+* `PersistentCalibrationData`(ScriptableObject)에 보정값 보관
 
-1. **저장소 클론**
-   ```bash
-   git clone https://github.com/your-repo/vstage-win-public.git
-   cd vstage-win-public
-   ```
+`Assets/03_Scripts/Calibration/FullyAutomatedVRCalibration.cs` · `Assets/03_Scripts/Calibration/VRIKGroundConstraint.cs` · `Assets/03_Scripts/Calibration/PersistentCalibrationData.cs`
 
-2. **Unity 설정**
-   - Unity Hub 열기
-   - 디스크에서 프로젝트 추가
-   - 필요시 Unity 6000.1.2f1 설치
-   - 패키지 해결 대기 (5-10분 소요)
+</td>
+</tr>
+<tr>
+<td width="360" valign="middle">
 
-3. **패키지 구성**
-   ```json
-   // manifest.json의 주요 패키지
-   "com.unity.xr.interaction.toolkit": "3.1.2"
-   "com.unity.render-pipelines.universal": "17.1.0"
-   "com.unity.inputsystem": "1.14.0"
-   ```
+<!-- 이미지 자리: 공연 시작 Space 입력 → 전 클라이언트 타임라인 동시 재생 장면 -->
 
-4. **VR 하드웨어 설정**
-   - VR 헤드셋 연결 및 보정
-   - SteamVR 실행 확인
-   - VR 설정에서 추적 공간 구성
+</td>
+<td valign="top">
 
-5. **네트워크 구성**
-   - Photon 설정에서 Photon 앱 ID 설정
-   - 스크립트에서 네트워크 엔드포인트 구성
-   - Network 씬으로 연결 테스트
+### 03. Networked Performance Timing
 
-### 첫 실행
-1. `Artist_app_final.unity` 씬 열기
-2. 프로젝트 설정 > XR 플러그인 관리에서 VR 설정 구성
-3. 빌드 후 실행 또는 플레이 모드에서 테스트
-4. VR 내 보정 프롬프트 따라하기
+호스트가 공연을 시작한 시점과 각 클라이언트가 그 신호를 수신하는 시점 사이에 네트워크 지연이 있어, 그대로 재생하면 타임라인이 어긋납니다.
+
+* 호스트가 `Space`를 누르면 `PerformanceController`가 현재 `Runner.Tick`을 `StartShowRPC`로 전체에 전파
+* `TimelineController`는 공유된 시작 Tick + 5초 지연 목표 Tick을 계산하고, 이미 지난 시간만큼 `timeline.time`을 앞당겨 재생해 지연을 보정
+* 공연 시작 후 33초에 호스트가 AI 서버로 키워드 분석을 요청하고, 34초(씬에 따라 39초)에 전체 클라이언트로 텍스트 표시 RPC를 전송
+
+`Assets/03_Scripts/Photon/PerformanceSync/PerformanceController.cs` · `Assets/03_Scripts/TimelineController.cs` · `Assets/03_Scripts/Photon/TimeLineBinding.cs`
+
+</td>
+</tr>
+<tr>
+<td width="360" valign="middle">
+
+<!-- 이미지 자리: AI 키워드 텍스트가 순차 표시되는 UI -->
+
+</td>
+<td valign="top">
+
+### 04. AI Keyword Relay & Display
+
+외부 AI 서버의 분석 결과를 호스트가 대표로 받아 모든 관객에게 동일하게 전달해야 했습니다.
+
+* 공연 33초 시점에 `WebSocketVoiceClient`가 `/ws/trigger`로 `gauge_full` 신호 전송 (버튼으로 수동 트리거도 가능 - `GaugeTriggerButton`)
+* 응답으로 받은 `keywords`/`emotions` 배열을 `Newtonsoft.Json`으로 역직렬화해 `AIResponseStore`에 저장
+* 최대 20쌍까지 인덱스 단위로 하나씩 RPC 전송 (`SendSingleAIDataRPC`)해 배열 길이 불일치를 방지
+* `DisplayAITextRPC` 수신 시 `TMP_PRO`가 키워드를 순차 표시하고, `EmotionColorMapper`가 감정 문자열을 색상으로 변환
+
+`Assets/03_Scripts/Api/WebSocketVoiceClient.cs` · `Assets/03_Scripts/Api/AIResponseStore.cs` · `Assets/03_Scripts/Api/TMP_PRO.cs` · `Assets/03_Scripts/AudienceReactDisplay/EmotionColorMapper.cs`
+
+</td>
+</tr>
+</table>
+
+> Photon Fusion 기본 세션 구조와 VRIK 전신 IK 기반은 [VStage Audience](https://github.com/Virtual-Idol-Concert-Platform/VStage_Audience)와 공유하는 팀 공동 시스템 위에서 확장되었습니다.
 
 ---
 
-## 🎮 사용 가이드
+# Team Members & Roles
 
-### 메인 씬
+VStage는 여러 저장소와 여러 작성자가 참여한 팀 프로젝트입니다. 아래 역할은 Git history와 팀에서 확인한 담당 영역을 기준으로 정리했습니다.
 
-#### 🎭 **Artist_app_final.unity**
-- 라이브 공연용 **주요 애플리케이션 씬**
-- 관객 상호작용을 포함한 완전한 VR 통합
-- AI 기반 반응 시스템 활성화
-- 전문 타임라인 컨트롤
-
-#### 👤 **Character.unity**
-- 캐릭터 테스트 및 커스터마이징
-- 얼굴 추적 보정
-- 아바타 설정 및 리깅 테스트
-
-#### 🌐 **Network.unity**
-- 네트워킹 기능 테스트
-- 멀티유저 연결 설정
-- 성능 최적화 테스트
-
-### 주요 컨트롤
-
-| 동작 | 입력 | 설명 |
-|------|------|------|
-| **VR 보정** | 트리거 메뉴 | 자동 보정 시퀀스 |
-| **이펙트 토글** | 그립 버튼 | VFX 시스템 토글 |
-| **음성 녹음** | Y/B 버튼 | 마이크 활성화 |
-| **메뉴 탐색** | 터치패드 | UI 상호작용 |
-
-### 공연 기능
-
-#### 타임라인 컨트롤
-- 조정된 공연을 위한 **전문 시퀀싱**
-- 정밀한 타이밍을 가진 **멀티트랙 애니메이션**
-- 네트워크 클라이언트에서 **실시간 동기화**
-- 공연 큐에 기반한 **이펙트 트리거링**
-
-#### 관객 상호작용
-- AI 감정 인식을 통한 **채팅 처리**
-- 관객 감정에 대한 **동적 조명** 반응
-- 관중 참여를 위한 **이펙트 트리거**
-- **실시간 피드백** 디스플레이 시스템
+| 프로필 | 팀원 | 주요 파트 | 역할 |
+| --- | --- | --- | --- |
+| [<img src="https://github.com/carlton368.png" width="60">](https://github.com/carlton368) | 이원진 | 아티스트용 앱 및 관객용 앱 그래픽 | 아티스트용 앱 개발 · 관객용 앱 렌더링 및 전체 그래픽 조정 |
+| [<img src="https://github.com/TaeyeongHan2.png" width="60">](https://github.com/TaeyeongHan2) | 한태영 | 관객용 앱 개발 | Vision Pro·Meta Quest 3 XR R&D · OpenXR Hand Tracking 연구 및 관객 인터랙션 적용 · 음성·AI 응답 연동 · 응원봉·Recording Feedback |
+| [<img src="https://github.com/rkdql.png" width="60">](https://github.com/rkdql) | 이선아 | 아트·VFX | 무대 모델링 · VFX 제작 · 캐릭터 조정 |
+| [<img src="https://github.com/MinJuuu91923.png" width="60">](https://github.com/MinJuuu91923) | 박도빈 | AI 서버 | AI 서버 개발 및 클라이언트 응답 연동 협의 |
 
 ---
 
-## 🔧 구성
+# Technology Stack
 
-### 네트워크 설정
-```csharp
-// PhotonSettings에서 구성
-public static class NetworkConfig
-{
-    public const string APP_ID = "YOUR_PHOTON_APP_ID";
-    public const string APP_VERSION = "1.0";
-    public const int MAX_PLAYERS = 20;
-}
-```
+버전은 [Packages/manifest.json](Packages/manifest.json)과 [ProjectSettings/ProjectVersion.txt](ProjectSettings/ProjectVersion.txt) 기준입니다.
 
-### VR 구성
-```csharp
-// PlayerSettings의 VR 설정
-defaultScreenWidth: 1024
-defaultScreenHeight: 768
-virtualRealitySupported: true
-stereoRenderingPath: SinglePassInstanced
-```
+## Engine / Language
 
-### 성능 최적화
-- **렌더 파이프라인**: VR 최적화를 위한 Universal RP
-- **텍스처 스트리밍**: 대용량 자산 관리를 위해 활성화
-- **물리**: VR 상호작용에 최적화
-- **오디오**: 거리 감쇠를 포함한 공간 오디오
+| Technology | Version | 사용 목적 |
+| --- | --- | --- |
+| Unity | 6000.1.2f1 | Host Client 및 공연 Runtime |
+| C# | - | Interaction, Network, Avatar, Runtime Logic |
 
----
+## XR
 
-## 📊 기술 사양
+| Technology | Version | 사용 목적 |
+| --- | --- | --- |
+| XR Interaction Toolkit | 3.1.2 | XR Interaction 기반 |
+| HTC VIVE OpenXR | 로컬 2.5.1 `.tgz` 참조 | VIVE 트래킹 및 얼굴 추적 |
+| Input System | 1.14.0 | 입력 처리 |
 
-### 성능 지표
-- **목표 FPS**: 90 FPS (VR 최적화)
-- **네트워크 틱 레이트**: 60 Hz (Photon Fusion)
-- **본 동기화**: 100개 본 @ 30 FPS
-- **얼굴 동기화**: 6채널 @ 60 FPS
-- **최대 플레이어**: 동시 20명 사용자
+## Networking / Communication
 
-### 시스템 요구사항
+| Technology | Version | 사용 목적 |
+| --- | --- | --- |
+| Photon Fusion | `Assets/Photon` | 호스트 권한 기반 아바타·공연 동기화 |
+| NativeWebSocket | `Assets/Plugins/NativeWebSocket` | AI 서버 음성/트리거 WebSocket 통신 |
+| Newtonsoft.Json | 3.2.1 | 키워드/감정 JSON 역직렬화 |
+| UnityWebRequest | Unity 내장 | `/process-form` HTTP POST (실험적 경로) |
 
-#### 최소 사양
-- **OS**: Windows 10 64비트
-- **CPU**: Intel i5-8400 / AMD Ryzen 5 2600
-- **GPU**: GTX 1070 / RX 580
-- **RAM**: 16 GB
-- **저장 공간**: 10 GB 여유 공간
+## Graphics / Animation
 
-#### 권장 사양
-- **OS**: Windows 11 64비트
-- **CPU**: Intel i7-10700K / AMD Ryzen 7 3700X
-- **GPU**: RTX 3070 / RX 6700 XT
-- **RAM**: 32 GB
-- **저장 공간**: 10 GB SSD 공간
+| Technology | Version | 사용 목적 |
+| --- | --- | --- |
+| Universal Render Pipeline | 17.1.0 | 무대 렌더링 |
+| Visual Effect Graph | 17.1.0 | Particle/VFX |
+| Timeline | 1.8.7 | 공연 시퀀스 |
+| Cinemachine | 3.1.4 | 공연 카메라 |
+| FinalIK (VRIK) | `Assets/Plugins` 내 포함 | 전신 역운동학 |
+| MagicaCloth2 / lilToon | `Assets/MagicaCloth2`, `Packages/jp.lilxyzw.liltoon` | 천 시뮬레이션 및 캐릭터 셰이더 |
+
+Volumetric Light(`com.cqf.urpvolumetricfog`)와 Easy Text Effects(`com.qiaozhilei.easy-text-effects`)는 Git URL 패키지로 참조하므로, 패키지 복원에는 해당 저장소 접근이 필요합니다.
 
 ---
 
-## 🤝 개발 가이드라인
+# System Architecture
 
-### 코드 구조
-- 명확한 관심사 분리를 통한 **모듈식 설계**
-- 멀티플레이어 호환성을 위한 **네트워크 우선 아키텍처**
-- 전반적인 **VR 최적화 성능**
-- 중요 시스템의 **광범위한 문서화**
+```mermaid
+flowchart TD
+    Host["Artist / Host<br/>VR Tracker + VIVE Facial Tracking"]
 
-### 네이밍 컨벤션
-```csharp
-// 클래스: PascalCase
-public class VRIKNetworkPlayer : NetworkBehaviour
+    subgraph Client["VStage Artist Client"]
+        VRIK["FinalIK VRIK<br/>Full-Body Solve"]
+        Facial["SimpleShinanoFacialTracking<br/>Lip Blendshape"]
+        NetPlayer["VRIKNetworkPlayer<br/>Bone / Facial Networked Data"]
+        Perf["PerformanceController<br/>Show Start Tick"]
+        Timeline["TimelineController<br/>Delay-Compensated Playback"]
+        WS["WebSocketVoiceClient<br/>gauge_full Trigger"]
+    end
 
-// 메서드: PascalCase
-public void CalibrateVRSystem()
+    Fusion["Photon Fusion Session<br/>(TestRoom)"]
+    Audience["Audience Spectator Clients"]
+    TriggerWS["External AI Trigger WebSocket"]
+    Store["AIResponseStore"]
+    UI["TMP_PRO + EmotionColorMapper"]
 
-// 변수: camelCase
-private Transform headTarget;
+    Host --> VRIK
+    Host --> Facial
+    VRIK --> NetPlayer
+    Facial --> NetPlayer
+    NetPlayer -->|"Root/Bone Quaternion, Facial 6ch"| Fusion
+    Fusion --> Audience
 
-// 상수: UPPER_SNAKE_CASE
-private const string API_ENDPOINT = "http://localhost:8000";
+    Perf -->|"Space → StartShowRPC(Tick)"| Fusion
+    Fusion --> Timeline
+    Perf -->|"33s: gauge_full"| WS
+    WS <-->|"keywords / emotions JSON"| TriggerWS
+    WS --> Store
+    Perf -->|"34s(default): DisplayAITextRPC"| Fusion
+    Fusion --> UI
+    Store --> UI
 ```
 
-### 아키텍처 패턴
-- Unity 모범 사례를 따르는 **컴포넌트 기반 설계**
-- 이벤트 시스템을 위한 **옵저버 패턴**
-- 매니저 및 지속 데이터를 위한 **싱글톤 패턴**
-- 오브젝트 생성 및 풀링을 위한 **팩토리 패턴**
+기본 Build Settings에서 활성화된 씬은 `Assets/01_Scenes/TextFuncCheck.unity`입니다. AI 서버 내부의 STT·감정 분석 알고리즘은 이 저장소에 포함되어 있지 않습니다.
 
 ---
 
-## 📝 API 참조
+# AI Communication Sequence
 
-### 핵심 클래스
+```mermaid
+sequenceDiagram
+    actor Host as Artist / Host
+    participant Perf as PerformanceController
+    participant WS as WebSocketVoiceClient
+    participant TriggerWS as AI Trigger WebSocket
+    participant Store as AIResponseStore
+    participant Fusion as Photon Fusion
+    participant UI as Audience UI (TMP_PRO)
 
-#### `VRIKNetworkPlayer`
-```csharp
-public class VRIKNetworkPlayer : NetworkBehaviour
-{
-    // 네트워크 동기화된 본 데이터
-    [Networked, Capacity(100)] public NetworkArray<Quaternion> BoneRotations
-
-    // 얼굴 추적 동기화
-    [Networked] public float FacialJaw { get; set; }
-    [Networked] public float FacialSmile { get; set; }
-
-    // VR 보정 메서드
-    public void StartCalibration()
-    public void ApplyCalibrationData(CalibrationData data)
-}
+    Host->>Perf: Space 입력 (공연 시작)
+    Perf->>Fusion: StartShowRPC(Runner.Tick)
+    Fusion-->>Perf: 전 클라이언트 Tick 동기화
+    Note over Perf: 경과 33초
+    Perf->>WS: SendGaugeSignal()
+    WS->>TriggerWS: "gauge_full" 전송
+    TriggerWS-->>WS: keywords / emotions JSON
+    WS->>Store: EmotionKeywordData 저장
+    Perf->>Fusion: SendSingleAIDataRPC (index별, 최대 20개)
+    Note over Perf: 경과 34초 (씬별 상이, 최대 39초)
+    Perf->>Fusion: DisplayAITextRPC
+    Fusion-->>UI: 키워드 순차 표시 + 감정 색상 적용
 ```
 
-#### `Api_Reaction`
-```csharp
-public class Api_Reaction : MonoBehaviour
-{
-    // AI 반응 처리
-    public void SendToServer(string chatText, string gestureType = "", string audioPath = "")
+AI Response(키워드·감정)와 Host Avatar Sync(본·표정)는 서로 다른 네트워크 경로로 동작하는 별개의 흐름입니다.
 
-    // 결과 처리
-    public class Result { public bool trigger; public string effect; }
-}
-```
+---
 
-#### `FullyAutomatedVRCalibration`
-```csharp
-public class FullyAutomatedVRCalibration : MonoBehaviour
-{
-    // 자동 VR 설정
-    public void StartAutomaticCalibration()
-    public bool IsCalibrationComplete { get; }
-}
-```
+# Technical Challenges
 
-### 이벤트 시스템
-```csharp
-// 시스템 통신을 위한 커스텀 이벤트
-public static class VStageEvents
-{
-    public static UnityAction<CalibrationData> OnCalibrationComplete;
-    public static UnityAction<EmotionData> OnEmotionDetected;
-    public static UnityAction<string> OnEffectTriggered;
-}
+| 문제 | 해결 방식 |
+| --- | --- |
+| 여러 클라이언트가 하나의 공연 시작 시점을 정확히 공유해야 함 | 호스트가 `Runner.Tick`을 RPC로 전파하고, 각 클라이언트가 Tick 차이만큼 `timeline.time`을 앞당겨 재생 시작점을 보정 |
+| 네트워크 환경에서 VRIK 풀바디 IK를 클라이언트마다 계산하면 충돌·비용이 큼 | 호스트에서만 IK를 계산하고, 클라이언트는 VRIK/Animator를 비활성화한 채 수신한 Root/Bone 회전값을 `Transform.rotation`에 직접 적용 |
+| 네트워크 데이터 유실·초기화 이전 값 적용 시 아바타가 T-pose 등으로 깨짐 | `IsDataInitialized` 플래그와 NaN/Infinity/쿼터니언 정규화 유효성 검증을 통과한 데이터만 적용 |
+| AI 키워드·감정 응답을 배열째 한 번에 보내면 클라이언트별 배열 길이가 어긋날 위험 | 인덱스 단위로 하나씩 `SendSingleAIDataRPC`를 호출해 최대 20개까지 순차 전송 |
+| VR 트래커 대상(Head/Hand/Waist/Foot)이 씬마다 존재 여부가 달라 초기화가 실패할 수 있음 | 이름 기반 자동 탐색 후 탐색된 대상 개수를 로그로 남기고, 없는 대상은 VRIK 기본 동작으로 대체 |
+
+---
+
+# Core Code
+
+| 기능 | 코드 | 역할 |
+| --- | --- | --- |
+| Host/Client 스폰 | [BasicSpawner.cs](Assets/03_Scripts/Photon/BasicSpawner.cs) | 자동 호스트 접속(5초), 세션 시작, 호스트 아바타 생성/제거 |
+| Avatar Sync | [VRIKNetworkPlayer.cs](Assets/03_Scripts/Photon/VRIKNetworkPlayer.cs) | 호스트 본/표정 데이터 송신, 클라이언트 포즈 직접 적용 및 유효성 검증 |
+| VR 보정 | [FullyAutomatedVRCalibration.cs](Assets/03_Scripts/Calibration/FullyAutomatedVRCalibration.cs) | 신체 측정·비율 계산·보정 상태 관리 |
+| 지면 보정 | [VRIKGroundConstraint.cs](Assets/03_Scripts/Calibration/VRIKGroundConstraint.cs) | 바닥 높이 실시간 조절 |
+| 얼굴 추적 | [SimpleShinanoFacialTracking.cs](Assets/03_Scripts/Facial/SimpleShinanoFacialTracking.cs) | VIVE Lip Expression → 블렌드셰이프 매핑 |
+| 공연 진행 | [PerformanceController.cs](Assets/03_Scripts/Photon/PerformanceSync/PerformanceController.cs) | 공연 시작, AI 요청/표시 타이밍, 키워드 RPC |
+| 타임라인 지연 보정 | [TimelineController.cs](Assets/03_Scripts/TimelineController.cs) | 공유 시작 Tick 기준 지연 보정 재생 |
+| 별도 타임라인 바인딩 | [TimeLineBinding.cs](Assets/03_Scripts/Photon/TimeLineBinding.cs) | 태그·트랙 이름 기반 자동 바인딩 및 수동 재생 제어 |
+| AI WebSocket | [WebSocketVoiceClient.cs](Assets/03_Scripts/Api/WebSocketVoiceClient.cs) | `gauge_full` 트리거 전송, 키워드/감정 수신 |
+| AI 저장소 | [AIResponseStore.cs](Assets/03_Scripts/Api/AIResponseStore.cs) | 수신 키워드·감정 저장 및 갱신 이벤트 |
+| 키워드 UI | [TMP_PRO.cs](Assets/03_Scripts/Api/TMP_PRO.cs) | 키워드 순차 표시 및 텍스트 효과 |
+| 감정 색상 | [EmotionColorMapper.cs](Assets/03_Scripts/AudienceReactDisplay/EmotionColorMapper.cs) | 감정 문자열 → 색상 매핑 |
+
+---
+
+# Project Structure
+
+```text
+VStage_Artist/
+├── Assets/
+│   ├── 01_Scenes/                 # 공연·네트워크·텍스트 테스트 씬
+│   ├── 02_Prefabs/                # 프리팹
+│   ├── 03_Scripts/
+│   │   ├── Api/                   # WebSocket, AI 데이터 저장, 텍스트 표시
+│   │   ├── AudienceReactDisplay/  # 감정별 색상 매핑
+│   │   ├── Calibration/           # 신체 측정, VRIK 보정, 보정 UI
+│   │   ├── Facial/                # VIVE 얼굴 추적 → 블렌드셰이프
+│   │   ├── LyricsData/            # 공연 큐 데이터
+│   │   ├── Photon/                # 세션, 아바타 및 공연 동기화
+│   │   ├── TextAnimation/         # 텍스트 연출
+│   │   └── UI/                    # UI 표현
+│   ├── Art/                       # 캐릭터, 무대, VFX 등
+│   ├── Audio/                     # 오디오 에셋
+│   ├── Timeline/, Timelines/      # 타임라인 에셋
+│   ├── Photon/, Plugins/          # 네트워크 및 외부 플러그인
+│   └── XR/, XRI/                  # XR 관련 에셋과 설정
+├── Packages/                      # 패키지 의존성
+└── ProjectSettings/                # 에디터, 입력, XR, 빌드 설정
 ```
 
 ---
 
-## 🔍 문제 해결
+# Development Environment
 
-### 일반적인 문제
+이 저장소는 포트폴리오 공개용 Unity 프로젝트입니다. 전체 공연 실행에는 다음 외부 요소가 필요할 수 있습니다.
 
-#### VR 추적 문제
-```
-문제: 아바타가 VR 움직임을 따라가지 않음
-해결책:
-1. VR 헤드셋 연결 확인
-2. SteamVR 실행 여부 확인
-3. 인앱 도구를 사용하여 재보정
-4. 추적 공간 원점 재설정
-```
+* Unity 6000.1.2f1
+* HTC VIVE 및 OpenXR 지원 PC VR 환경
+* Photon Fusion App ID 및 Network 설정
+* Audience Client (VStage Audience)
+* 외부 AI Trigger WebSocket 서버
 
-#### 네트워크 연결 문제
-```
-문제: Photon 서버에 연결할 수 없음
-해결책:
-1. 인터넷 연결 확인
-2. Photon 앱 ID 구성 확인
-3. 방화벽 설정 확인
-4. Network 씬으로 먼저 테스트
-```
+> **Asset License Notice**: 이 저장소에는 캐릭터·무대 텍스처 등 `Assets/Art`, `Assets/Photon`, `MagicaCloth2` 하위의 일부 유료/서드파티 에셋이 포트폴리오 시연 목적으로 함께 커밋되어 있습니다. 해당 에셋을 재배포·재사용할 계획이라면 원 배포처의 라이선스 조건을 먼저 확인해야 합니다.
 
-#### 성능 문제
-```
-문제: VR 모드에서 낮은 FPS
-해결책:
-1. VR 설정에서 렌더 해상도 낮추기
-2. 필수가 아닌 시각 효과 비활성화
-3. GPU 호환성 확인
-4. 그래픽 드라이버 업데이트
-```
+## Getting Started
 
-### 디버그 도구
-- **Unity 콘솔** - 런타임 오류 추적
-- **Photon 통계** - 네트워크 성능 모니터링
-- **VR 성능 오버레이** - FPS 및 프레임 타이밍
-- **커스텀 디버그 UI** - 실시간 시스템 상태
+1. Unity Hub에서 **Unity 6000.1.2f1** 설치 후 `Assets`, `Packages`, `ProjectSettings`가 있는 `VStage_Artist` 폴더를 프로젝트로 엽니다.
+2. `Packages/manifest.json`의 `com.htc.upm.vive.openxr`는 로컬 `.tgz` 경로를 참조합니다. HTC VIVE OpenXR 2.5.1 패키지를 준비해 Package Manager에서 tarball로 추가하거나 `file:` 경로를 실제 위치로 교체합니다.
+3. 사용 장비에 맞는 OpenXR 런타임과 XR Plug-in Management 설정을 확인하고, 얼굴 추적을 사용할 경우 VIVE Facial Tracking 기능이 지원되는 장비를 연결합니다.
+4. `Assets/Photon/Fusion/Resources/PhotonAppSettings.asset`에 Photon Fusion App ID를 입력하고, `BasicSpawner._hostAvatarPrefab`에 네트워크 아바타 프리팹을 연결합니다. 세션 이름은 코드에 `TestRoom`으로 고정되어 있어 변경하려면 `BasicSpawner.cs`를 직접 수정해야 합니다.
+5. `WebSocketVoiceClient`의 `audioWebSocketUrl` / `triggerWebSocketUrl`을 실행할 AI 서버 주소로 교체합니다. 씬에 직렬화된 Inspector 값도 함께 확인합니다. 키워드를 수신하는 공연자 측은 `isHost`를 켭니다.
+6. Build Settings에서 실행할 씬(`TextFuncCheck.unity` 등)이 활성 상태인지 확인한 뒤 Windows 대상으로 Build & Run합니다.
+7. VStage Audience Client와 동일한 Photon Room Name으로 접속합니다.
+
+AI Trigger WebSocket 서버와 Audience Client 없이는 VR 아바타 동기화와 타임라인 재생만 로컬에서 확인할 수 있습니다.
+
+## 조작 방법
+
+| 입력 | 담당 컴포넌트 | 동작 |
+| --- | --- | --- |
+| `Space` | `PerformanceController` | 호스트 공연 시작 |
+| `Space` / `Escape` / `R` | `FullyAutomatedVRCalibration` | 보정 시작 / 진행 중 취소 / 초기화 |
+| `Q` / `E` / `R` | `VRIKGroundConstraint` | 높이 증가 / 감소 / 설정 초기화 |
+| `N` | `CameraToggle` | 지정 카메라 활성화 토글 |
+| `S` / `Shift+S` | `NetworkedTimeLineBinding` | 별도 타임라인 경로의 호스트 재생·정지 / 즉시 바인딩 시도 |
+| `D` / `T` | `NetworkedTimeLineBinding` | 타임라인 상태 / 아바타 Transform 로그 |
+
+보정과 공연 시작에 `Space`가 중복되므로, 같은 씬에서 두 컴포넌트가 함께 활성화되어 있으면 동시에 반응할 수 있습니다.
 
 ---
 
-## 🤝 기여하기
+# Known Limitations
 
-### 개발 워크플로우
-1. 저장소 **포크**
-2. 기능 브랜치 **생성** (`git checkout -b feature/AmazingFeature`)
-3. 변경사항 **커밋** (`git commit -m 'Add AmazingFeature'`)
-4. 브랜치에 **푸시** (`git push origin feature/AmazingFeature`)
-5. 풀 리퀘스트 **생성**
+이 저장소를 코드 기준으로 분석하며 확인한 미완성/주의 사항입니다.
 
-### 코드 표준
-- Unity C# 코딩 표준 준수
-- 공개 API에 대한 XML 문서 포함
-- 핵심 기능에 대한 단위 테스트 작성
-- 모든 기능에 대한 VR 호환성 보장
-
-### 테스트 체크리스트
-- [ ] 대상 하드웨어에서 VR 기능 테스트
-- [ ] 네트워크 동기화 확인
-- [ ] 성능이 목표 FPS 충족
-- [ ] 크로스플랫폼 호환성 확인
+* `Api/MicRecorder.cs`는 전체가 주석 처리되어 있어 자체 녹음 컴포넌트로 동작하지 않습니다.
+* `Api_Reaction.cs`는 응답의 `trigger`/`effect`를 로그로만 출력하며, 실제 이펙트 실행은 구현되어 있지 않습니다. 요청 주소도 코드에 고정되어 있습니다.
+* `BasicSpawner`는 호스트 이전(Host Migration) 콜백에서 로그만 남기므로, 자동 재접속·호스트 이전 복구가 완성된 것으로 가정하면 안 됩니다.
+* 공연 제어는 1회 시작 중심으로, 반복 공연을 위한 상태 초기화 흐름은 별도 점검이 필요합니다.
+* `aiDisplayTime` 기본값은 코드상 34초지만, `Artist_app_final` 등 일부 씬에는 39초로 저장되어 있어 씬별로 실제 표시 시점이 다를 수 있습니다.
+* 성능 수치, 최소·권장 PC 사양, 지원 장비 전체 목록은 실측 검증 자료가 없어 별도로 명시하지 않습니다.
 
 ---
 
-## 📄 라이선스
+# Award · Exhibition
 
-이 프로젝트는 MIT 라이선스에 따라 라이선스가 부여됩니다. 자세한 내용은 [LICENSE](LICENSE) 파일을 참조하세요.
+<table>
+<tr>
+<td width="50%" align="center">
 
----
+<img src="./docs/achievements/award.jpg" width="100%" alt="가상융합서비스개발자경진대회 우수상">
 
-## 🙏 감사의 글
+**2025 K-디지털 챌린지: 가상융합서비스 개발자 경진대회 우수상**
+<br><sub>주최·주관: 과학기술정보통신부 · 정보통신산업진흥원 · 한국전파진흥협회</sub>
 
-### 서드파티 자산
-- **[FinalIK](https://assetstore.unity.com/packages/tools/animation/final-ik-14290)** - 고급 역운동학 시스템
-- **[Photon Fusion](https://www.photonengine.com/fusion)** - 고성능 네트워킹 솔루션
-- **[lilToon](https://github.com/lilxyzw/lilToon)** - 아니메 스타일 셰이더 시스템
-- **[MagicaCloth](https://assetstore.unity.com/packages/tools/physics/magica-cloth-160144)** - 전문 천 시뮬레이션
+</td>
+<td width="50%" align="center">
 
-### 개발팀
-- **핵심 개발** - 고급 VR 시스템 및 네트워킹
-- **아트 & 애니메이션** - 캐릭터 디자인 및 시각 효과
-- **AI 통합** - 감정 인식 및 반응 시스템
-- **성능 최적화** - VR 전용 최적화
+<img src="./docs/achievements/exhibition-booth.jpg" width="100%" alt="VStage 전시 부스">
 
----
+**오프라인 전시 부스 운영**
+<br><sub>관람객 대상 XR 콘서트 시스템 시연 · 2025 대한민국 가상융합산업대전(KMF2025), 2025.11.12–14, 킨텍스</sub>
 
-## 📞 지원
+</td>
+</tr>
+</table>
 
-### 커뮤니티
-- **Discord**: [VStage Community](https://discord.gg/vstage)
-- **포럼**: [Unity Forums](https://forum.unity.com)
-- **문서**: [Unity XR Documentation](https://docs.unity3d.com/Manual/XR.html)
-
-### 전문 지원
-상용 라이선스 및 전문 지원에 대해서는 다음으로 문의하세요: [support@vstage.com](mailto:support@vstage.com)
+관련 기사: [뉴스핌 — 2025 대한민국 가상융합산업대전(KMF2025)](https://www.newspim.com/news/view/20251112001232)
 
 ---
 
-<div align="center">
+# Related Repository / Notice
 
-**VR 커뮤니티를 위해 ❤️로 제작**
+## VStage Audience
 
-![Unity](https://img.shields.io/badge/Made%20with-Unity-black?style=for-the-badge&logo=unity)
+관객 측 XR Interaction Client입니다.
 
-*VStage Win Public - 가상 공연의 경계를 넓혀가다*
+[VStage Audience Repository](https://github.com/Virtual-Idol-Concert-Platform/VStage_Audience)
 
-</div>
+<!-- TODO: docs 이미지(hero, features, achievements) 실제 촬영본으로 교체 -->
