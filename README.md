@@ -1,6 +1,6 @@
 <div align="center">
 
-<!-- 대표 이미지 자리: 공연자(호스트) 아바타가 무대 위에서 VR 트래커로 움직이는 장면 -->
+<img src="./docs/hero/hero-concert.png.png" width="900" alt="VStage Artist">
 
 # VStage Artist
 
@@ -12,7 +12,8 @@
 
 <br>
 
-<!-- 데모 썸네일 자리: 공연 실행 화면 GIF 또는 캡처 -->
+<a href="https://youtu.be/li5ZXuARi1g"><img src="./docs/hero/full-demo-thumbnail-gif1.gif" width="390" alt="VStage Full Demo thumbnail 1"></a>
+<a href="https://youtu.be/li5ZXuARi1g"><img src="./docs/hero/full-demo-thumbnail-gif2.gif" width="390" alt="VStage Full Demo thumbnail 2"></a>
 
 <sub>실제 공연 장면 · <a href="https://youtu.be/li5ZXuARi1g">전체 데모 영상 보기 ▶</a></sub>
 
@@ -91,7 +92,7 @@ AI Trigger → 키워드/감정 RPC → Audience UI
 <tr>
 <td width="360" valign="middle">
 
-<!-- 이미지 자리: VR 트래커 → VRIK 풀바디 아바타 동작 캡처 -->
+<img src="docs/features/host-avatar-sync.gif" width="340" />
 
 </td>
 <td valign="top">
@@ -112,7 +113,7 @@ AI Trigger → 키워드/감정 RPC → Audience UI
 <tr>
 <td width="360" valign="middle">
 
-<!-- 이미지 자리: 보정(Calibration) UI 화면 -->
+<img src="docs/features/automated-vr-calibration.jpg" width="340" />
 
 </td>
 <td valign="top">
@@ -133,7 +134,7 @@ AI Trigger → 키워드/감정 RPC → Audience UI
 <tr>
 <td width="360" valign="middle">
 
-<!-- 이미지 자리: 공연 시작 Space 입력 → 전 클라이언트 타임라인 동시 재생 장면 -->
+<img src="docs/features/networked-performance-timing.jpg" width="340" />
 
 </td>
 <td valign="top">
@@ -153,7 +154,7 @@ AI Trigger → 키워드/감정 RPC → Audience UI
 <tr>
 <td width="360" valign="middle">
 
-<!-- 이미지 자리: AI 키워드 텍스트가 순차 표시되는 UI -->
+<img src="docs/features/ai-keyword-relay-display.gif" width="340" />
 
 </td>
 <td valign="top">
